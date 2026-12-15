@@ -15,22 +15,22 @@ st.markdown(
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* Colors that must work on both light and dark: teal accents and translucent greys.
+   Page background and text color are left to Streamlit's own theme. */
 :root {
-    --ink: #12263A;
-    --muted: #5B6B7A;
     --teal: #0E7C7B;
     --teal-dark: #0A5C5B;
-    --mist: #EEF6F5;
-    --line: #D8E5E3;
+    --teal-text: #12A19E;
     --amber: #F2B544;
+    --line: rgba(128, 128, 128, .30);
+    --panel: rgba(128, 128, 128, .07);
 }
 
-html, body, [class*="css"] { font-family: 'Manrope', sans-serif; color: var(--ink); }
-.stApp { background: #F7FAFA; }
+html, body, [class*="css"] { font-family: 'Manrope', sans-serif; }
 #MainMenu, footer { visibility: hidden; }
 .block-container { padding-top: 2rem; max-width: 900px; }
 
-/* Hero */
+/* Hero (white text on a teal gradient reads well in both themes) */
 .hero {
     position: relative; overflow: hidden;
     background: linear-gradient(135deg, #083F3F 0%, var(--teal) 100%);
@@ -49,16 +49,14 @@ html, body, [class*="css"] { font-family: 'Manrope', sans-serif; color: var(--in
 
 /* Form */
 .section-title {
-    font-weight: 700; font-size: 1.05rem; color: var(--teal-dark);
+    font-weight: 700; font-size: 1.05rem; color: var(--teal-text);
     margin: 1.3rem 0 .2rem 0; padding-bottom: .4rem; border-bottom: 2px solid var(--line);
 }
-label, .stSelectbox label, .stNumberInput label { font-weight: 600 !important; color: var(--ink) !important; }
-div[data-baseweb="select"] > div, .stNumberInput input {
-    border-radius: 10px !important; border-color: var(--line) !important; background: #fff !important;
-}
+label, .stSelectbox label, .stNumberInput label { font-weight: 600 !important; }
+div[data-baseweb="select"] > div, .stNumberInput input { border-radius: 10px !important; }
 [data-testid="stForm"] {
-    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: .6rem 1.6rem 1.6rem 1.6rem;
-    box-shadow: 0 6px 24px rgba(14, 124, 123, .06);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: .6rem 1.6rem 1.6rem 1.6rem;
 }
 
 .stButton > button, .stFormSubmitButton > button,
@@ -76,31 +74,28 @@ button[kind="secondaryFormSubmit"]:focus-visible { outline: 3px solid var(--ambe
 
 /* Result */
 .result {
-    background: #fff; border: 1px solid var(--line); border-left: 8px solid var(--amber);
+    background: var(--panel); border: 1px solid var(--line); border-left: 8px solid var(--amber);
     border-radius: 18px; padding: 1.5rem 1.9rem; margin-top: 1.8rem;
-    box-shadow: 0 6px 24px rgba(18, 38, 58, .06);
 }
-.result .label { color: var(--muted); font-weight: 600; font-size: .95rem; margin-bottom: .2rem; }
-.result .amount { font-size: 2.9rem; font-weight: 800; color: var(--ink); line-height: 1.1; }
-.result .monthly { color: var(--teal-dark); font-weight: 700; font-size: 1.05rem; margin-top: .3rem; }
+.result .label { opacity: .75; font-weight: 600; font-size: .95rem; margin-bottom: .2rem; }
+.result .amount { font-size: 2.9rem; font-weight: 800; line-height: 1.1; }
+.result .monthly { color: var(--teal-text); font-weight: 700; font-size: 1.05rem; margin-top: .3rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
 .chip {
-    background: var(--mist); color: var(--teal-dark); border: 1px solid var(--line);
+    background: rgba(14, 124, 123, .15); border: 1px solid rgba(14, 124, 123, .40);
     border-radius: 999px; padding: .25rem .8rem; font-size: .82rem; font-weight: 600;
 }
-.result .note { color: var(--muted); font-size: .82rem; margin-top: 1rem; }
+.result .note { opacity: .7; font-size: .82rem; margin-top: 1rem; }
 
 /* Plan comparison */
-.cmp-title { font-weight: 700; font-size: 1.05rem; margin: 1.6rem 0 .6rem 0; color: var(--ink); }
+.cmp-title { font-weight: 700; font-size: 1.05rem; margin: 1.6rem 0 .6rem 0; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
-.plan {
-    background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem;
-}
-.plan.sel { border-color: var(--teal); background: var(--mist); }
-.plan .name { font-weight: 700; color: var(--muted); font-size: .9rem; }
-.plan.sel .name { color: var(--teal-dark); }
+.plan { background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; }
+.plan.sel { border-color: var(--teal-text); background: rgba(14, 124, 123, .16); }
+.plan .name { font-weight: 700; opacity: .7; font-size: .9rem; }
+.plan.sel .name { color: var(--teal-text); opacity: 1; }
 .plan .price { font-weight: 800; font-size: 1.35rem; margin-top: .2rem; }
-.plan .tag { font-size: .75rem; font-weight: 700; color: var(--teal-dark); margin-top: .35rem; min-height: 1rem; }
+.plan .tag { font-size: .75rem; font-weight: 700; color: var(--teal-text); margin-top: .35rem; min-height: 1rem; }
 @media (max-width: 640px) { .plans { grid-template-columns: 1fr; } .hero h1 { font-size: 1.6rem; } }
 </style>
 """,
